@@ -34,7 +34,7 @@ class Migration(migrations.Migration):
                 ('zip', models.CharField(max_length=32, verbose_name='Postal / Zip Code', blank=True)),
                 ('invnum', models.CharField(max_length=255, blank=True)),
                 ('custom', models.CharField(max_length=255, blank=True)),
-                ('flag', models.BooleanField(default=False)),
+                ('flag', models.BooleanField(default=False, blank=True)),
                 ('flag_code', models.CharField(max_length=32, blank=True)),
                 ('flag_info', models.TextField(blank=True)),
                 ('ipaddress', models.IPAddressField(blank=True)),
