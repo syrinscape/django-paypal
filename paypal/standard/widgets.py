@@ -16,11 +16,13 @@ class ValueHiddenInput(forms.HiddenInput):
     Used to remove unused fields from PayPal buttons.
     """
 
-    def render(self, name, value, attrs=None):
+    def render(self, name, value, attrs=None, renderer=None):
         if value is None:
             return u''
         else:
-            return super(ValueHiddenInput, self).render(name, value, attrs)
+            return super(ValueHiddenInput, self).render(
+                name, value, attrs, renderer=renderer
+            )
 
 
 class ReservedValueHiddenInput(ValueHiddenInput):
@@ -29,7 +31,7 @@ class ReservedValueHiddenInput(ValueHiddenInput):
     Used for the PayPal `return` field.
     """
 
-    def render(self, name, value, attrs=None):
+    def render(self, name, value, attrs=None, renderer=None):
         if value is None:
             value = ''
         final_attrs = self.attrs.copy()
