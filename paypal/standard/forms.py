@@ -183,7 +183,11 @@ class PayPalPaymentsForm(forms.Form):
         else:
             return LOGIN_URL
 
-    def render(self):
+    def render(self, template_name=None, context=None, renderer=None):
+        # Django 4 routes as_p() and the other field layouts through render().
+        if template_name is not None or context is not None or renderer is not None:
+            return super().render(template_name, context, renderer)
+
         return format_html(u"""<form action="{0}" method="post">
     {1}
     <input type="image" src="{2}" border="0" name="submit" alt="Buy it Now" />
