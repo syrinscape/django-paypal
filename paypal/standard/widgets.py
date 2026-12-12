@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 from django import forms
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 from django.utils.safestring import mark_safe
 
 try:
@@ -39,5 +39,5 @@ class ReservedValueHiddenInput(ValueHiddenInput):
         if attrs:
             final_attrs.update(attrs)
         if value != '':
-            final_attrs['value'] = force_text(value)
+            final_attrs['value'] = force_str(value)
         return mark_safe(u'<input%s />' % flatatt(final_attrs))

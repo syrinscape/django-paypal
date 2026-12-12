@@ -1,7 +1,7 @@
 from __future__ import unicode_literals
 
 import django
-from django.conf.urls import url, include
+from django.urls import include, re_path as url
 from django.contrib import admin
 
 from paypal.standard.ipn import views
